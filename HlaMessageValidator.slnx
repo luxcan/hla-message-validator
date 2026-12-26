@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HlaMessageValidator.App/HlaMessageValidator.App.csproj" />
+    <Project Path="src/HlaMessageValidator.Core/HlaMessageValidator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HlaMessageValidator.Core.Tests/HlaMessageValidator.Core.Tests.csproj" />
+  </Folder>
+</Solution>

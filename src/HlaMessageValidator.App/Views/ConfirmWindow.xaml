@@ -1,0 +1,14 @@
+<Window x:Class="HlaMessageValidator.App.Views.ConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="460" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource SurfaceBackground}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="{StaticResource AppFontFamily}" FontSize="{StaticResource FontSizeBody}">
+    <StackPanel Margin="20,18,20,16">
+        <TextBlock x:Name="Message" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancel" IsCancel="True" Style="{StaticResource PlainButton}" />
+            <Button x:Name="ConfirmButton" Click="OnConfirm" Style="{StaticResource AccentButton}" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

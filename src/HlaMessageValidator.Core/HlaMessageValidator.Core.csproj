@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    The shared FOM library, built from source: a clone beside this repository.
+    Set LxnHlaFomRoot (an absolute path) for a clone anywhere else.
+  -->
+  <PropertyGroup>
+    <LxnHlaFomRoot Condition="'$(LxnHlaFomRoot)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..\..\..\hla-fom-lib'))</LxnHlaFomRoot>
+    <_LxnHlaWireProject>$([MSBuild]::NormalizePath('$(LxnHlaFomRoot)', 'src\Lxn.Hla.Fom.Wire\Lxn.Hla.Fom.Wire.csproj'))</_LxnHlaWireProject>
+  </PropertyGroup>
+
+  <!-- Saved runs. The provider HLA FOM Reader uses, without its encryption. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(_LxnHlaWireProject)" />
+  </ItemGroup>
+
+  <Target Name="CheckLxnHlaFom" BeforeTargets="ResolveProjectReferences" Condition="!Exists('$(_LxnHlaWireProject)')">
+    <Error Text="Lxn.Hla.Fom.Wire not found at '$(_LxnHlaWireProject)'. Clone hla-fom-lib beside this repository, or set LxnHlaFomRoot." />
+  </Target>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HlaMessageValidator.Core.Tests" />
+  </ItemGroup>
+
+</Project>

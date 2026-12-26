@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>HlaMessageValidator</AssemblyName>
+    <RootNamespace>HlaMessageValidator.App</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Product>HLA Message Validator</Product>
+    <AssemblyTitle>HLA Message Validator</AssemblyTitle>
+    <Description>Finds the messages in an HLA federation that don't fit its FOM. Works with MAK RTI, for HLA 1.3 and HLA Evolved.</Description>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!-- Shown on the Settings page, to tell two builds of one version apart. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildDate" Value="$([System.DateTime]::Now.ToString('yyyy-MM-dd'))" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HlaMessageValidator.Core\HlaMessageValidator.Core.csproj" />
+  </ItemGroup>
+
+  <!-- The native listeners, built by build-listeners.bat. -->
+  <PropertyGroup>
+    <ListenerFolder>$(MSBuildThisFileDirectory)..\..\build\listeners\</ListenerFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(ListenerFolder)*.exe" Link="listeners\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="CheckListeners" BeforeTargets="Build"
+          Condition="!Exists('$(ListenerFolder)listener-hla13.exe') or !Exists('$(ListenerFolder)listener-evolved.exe')">
+    <Warning Text="The native listeners aren't built, so the app can't join a federation. Run build-listeners.bat, then build again." />
+  </Target>
+
+</Project>

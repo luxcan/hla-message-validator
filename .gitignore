@@ -1,0 +1,47 @@
+bin/
+obj/
+build/
+publish/
+*.user
+.vs/
+.idea/
+.claude/settings.local.json
+
+# Object models can be vendor-supplied or controlled, so none are committed except the made-up test files.
+*.fed
+*.omt
+*.omd
+*.fdd
+*.xml
+!tests/TestData/Harbour-1.3.fed
+!tests/TestData/Harbour-1.3.omt
+!tests/TestData/Harbour-1516-2010.xml
+
+# RTI settings and licences.
+*.mtl
+*.rid
+*.lic
+
+# Settings the app writes beside its executable.
+config.json
+config.damaged.json
+
+# Saved runs and exports, which hold real message data.
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.csv
+
+# Packaged and compiled output.
+*.zip
+*.dll
+*.pdb
+*.log
+
+# Passwords and keys.
+.env
+*.pfx
+
+# Private notes, kept on this computer only.
+/.private/

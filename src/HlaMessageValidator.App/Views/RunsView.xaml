@@ -1,0 +1,21 @@
+<UserControl x:Class="HlaMessageValidator.App.Views.RunsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:HlaMessageValidator.App.Views">
+    <DockPanel MaxWidth="1200" Margin="24,18">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom">
+                <ComboBox ItemsSource="{Binding Connections}" SelectedItem="{Binding Connection}" Width="180" AutomationProperties.Name="Connection" />
+                <ComboBox ItemsSource="{Binding Results}" SelectedItem="{Binding Result}" Width="150" Margin="8,0,0,0" AutomationProperties.Name="Result" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Past runs" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="Saved automatically. Only messages with problems are kept." Style="{StaticResource Quiet}" Margin="0,3,0,0" />
+            </StackPanel>
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Problem}" Style="{StaticResource ProblemText}" Margin="0,0,0,10" />
+        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Footer}" Style="{StaticResource SecondaryText}" Margin="2,10,0,0" />
+        <views:RunsTable Runs="{Binding Runs}" OpenCommand="{Binding OpenCommand}" DeleteCommand="{Binding DeleteCommand}" VerticalAlignment="Top"
+                         Visibility="{Binding Runs, Converter={StaticResource Has}}" />
+    </DockPanel>
+</UserControl>

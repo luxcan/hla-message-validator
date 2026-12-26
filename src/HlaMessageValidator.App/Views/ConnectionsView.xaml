@@ -1,0 +1,95 @@
+<UserControl x:Class="HlaMessageValidator.App.Views.ConnectionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:HlaMessageValidator.App.Views">
+    <UserControl.Resources>
+        <DataTemplate x:Key="CardTemplate">
+            <Border Style="{StaticResource Card}" Width="288" Margin="0,0,12,12" Padding="14,12">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GlyphButton}" Content="&#xE70F;" Command="{Binding EditCommand}" Margin="0,-4,-6,0" VerticalAlignment="Top"
+                                ToolTip="{Binding EditTip}" ToolTipService.ShowOnDisabled="True" AutomationProperties.Name="{Binding EditDescription}" />
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                            <Border Style="{StaticResource Tag}" Margin="0,4,0,0">
+                                <TextBlock Text="{Binding HlaVersion}" />
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="0,10">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding When}" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" />
+                        <Ellipse Margin="0,0,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse" BasedOn="{StaticResource Dot}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tone}" Value="Bad"><Setter Property="Fill" Value="{DynamicResource ResultBad}" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Tone}" Value="Warn"><Setter Property="Fill" Value="{DynamicResource ResultWarn}" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Tone}" Value="Value"><Setter Property="Fill" Value="{DynamicResource ResultValue}" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Tone}" Value="Minor"><Setter Property="Fill" Value="{DynamicResource ResultMinor}" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding Tone}" Value="Ok"><Setter Property="Fill" Value="{DynamicResource ResultOk}" /></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="{Binding LastResult}" TextTrimming="CharacterEllipsis" ToolTip="{Binding LastResultTip}" />
+                    </DockPanel>
+                    <Button Content="{Binding ConnectText}" Command="{Binding ConnectCommand}" Style="{StaticResource OutlineButton}" AutomationProperties.Name="{Binding ConnectDescription}" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="1200" Margin="24,18">
+            <TextBlock Text="Connections" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Quiet}" Margin="0,3,0,14">
+                <TextBlock.Text>
+                    <Binding Path="IsFirstStart">
+                        <Binding.Converter>
+                            <views:ChoiceConverter WhenTrue="Add a connection to start checking messages." WhenFalse="Set up once, then just connect." />
+                        </Binding.Converter>
+                    </Binding>
+                </TextBlock.Text>
+            </TextBlock>
+
+            <!-- Right margin of the last card in a row is outside the page's edge. -->
+            <WrapPanel Margin="0,0,-12,0">
+                <ItemsControl ItemsSource="{Binding Cards}" ItemTemplate="{StaticResource CardTemplate}" Focusable="False">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+                <Button Command="{Binding AddCommand}" Width="288" Height="135" Margin="0,0,12,12" Cursor="Hand" FocusVisualStyle="{StaticResource AppFocusVisual}" AutomationProperties.Name="New connection">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Grid Background="Transparent">
+                                <Rectangle x:Name="Outline" RadiusX="10" RadiusY="10" StrokeThickness="1" StrokeDashArray="4 3" Stroke="{DynamicResource ControlBorderHover}" />
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="&#xE710;" FontFamily="{StaticResource SymbolFontFamily}" FontSize="18" HorizontalAlignment="Center" Style="{StaticResource Quiet}" />
+                                    <TextBlock Text="New connection" FontWeight="SemiBold" Margin="0,8,0,0" Foreground="{DynamicResource TextPrimary}" />
+                                </StackPanel>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Outline" Property="Stroke" Value="{DynamicResource AccentBackground}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </WrapPanel>
+
+            <TextBlock Text="{Binding RunsProblem}" Style="{StaticResource ProblemText}" />
+
+            <StackPanel Margin="0,8,0,0" Visibility="{Binding HasRuns, Converter={StaticResource Has}}">
+                <DockPanel Margin="0,0,0,6">
+                    <Button DockPanel.Dock="Right" Content="All runs" Command="{Binding ShowRunsCommand}" Style="{StaticResource LinkButton}" />
+                    <TextBlock Text="Recent runs" Style="{StaticResource GroupTitle}" VerticalAlignment="Center" />
+                </DockPanel>
+                <views:RunsTable Runs="{Binding RecentRuns}" OpenCommand="{Binding OpenCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
